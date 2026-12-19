@@ -1,0 +1,71 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ShopEase | Online Shopping{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+    <script src="{% static 'store/js/script.js' %}" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span>Shop</span>Ease.
+        </a>
+
+        <nav class="navigation">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/cart/" class="cart-link">
+                Cart <span class="cart-count" id="cart-count">0</span>
+            </a>
+
+            {% if user.is_authenticated %}
+                <span class="welcome-user">Hi, {{ user.username }}</span>
+                <form method="POST" action="/accounts/logout/" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="login-btn">Logout</button>
+</form>
+            {% else %}
+<a href="/accounts/login/" class="login-btn">Login</a>
+<a href="{% url 'register' %}" class="login-btn">Register</a>
+{% endif %}
+        </div>
+
+    </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+
+        <div>
+            <h2>ShopEase.</h2>
+            <p>Your everyday shopping destination.</p>
+        </div>
+
+        <div>
+            <p>Quality products. Great value. Easy shopping.</p>
+            <p>&copy; {% now "Y" %} ShopEase. All rights reserved.</p>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

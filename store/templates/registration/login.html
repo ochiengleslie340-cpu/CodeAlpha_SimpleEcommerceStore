@@ -1,0 +1,45 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Customer Login | ShopEase{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+
+        <div class="auth-container">
+            <h2>Welcome Back</h2>
+            <p>Login to your ShopEase account.</p>
+
+            {% if form.errors %}
+                <p class="error-message">
+                    Your username or password is incorrect.
+                    Please try again.
+                </p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Username</label>
+                {{ form.username }}
+
+                <label>Password</label>
+                {{ form.password }}
+
+                <input type="hidden" name="next" value="/">
+
+                <button type="submit" class="add-cart-btn">
+                    Login
+                </button>
+            </form>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="/register/">Register here</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

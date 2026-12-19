@@ -1,0 +1,49 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Create Account | ShopEase{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+
+        <div class="auth-container">
+            <h2>Create Your Account</h2>
+            <p>Join ShopEase and enjoy easy shopping.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="error-message">
+                        Please correct the errors below.
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <label>Username</label>
+                {{ form.username }}
+
+                <label>Email Address</label>
+                {{ form.email }}
+
+                <label>Password</label>
+                {{ form.password1 }}
+
+                <label>Confirm Password</label>
+                {{ form.password2 }}
+
+                <button type="submit" class="add-cart-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="auth-link">
+                Already have an account?
+                <a href="/accounts/login/">Login here</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

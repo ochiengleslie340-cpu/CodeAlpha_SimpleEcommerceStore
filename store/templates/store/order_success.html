@@ -1,0 +1,56 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Order Successful | ShopEase{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+
+        <div class="auth-container order-success-container" id="order-success-page">
+
+            <h2>Thank You for Your Order!</h2>
+
+            <p>Your order has been placed successfully.</p>
+
+            <h3>Order Details</h3>
+
+            <p><strong>Order Number:</strong> #{{ order.id }}</p>
+
+            <p><strong>Customer:</strong> {{ order.full_name }}</p>
+
+            <p><strong>Email:</strong> {{ order.email }}</p>
+
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+            <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+
+            <h3>Items Ordered</h3>
+
+            {% for item in order.items.all %}
+                <p>
+                    {{ item.product.name }}
+                    — {{ item.quantity }} × KSh {{ item.price|floatformat:2 }}
+                </p>
+            {% endfor %}
+
+            <h3 class="detail-price">
+                Total Paid: KSh {{ order.total_amount|floatformat:2 }}
+            </h3>
+
+            <p><strong>Order Status:</strong> {{ order.status }}</p>
+
+            <a href="{% url 'home' %}" class="add-cart-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<script>
+    localStorage.removeItem("shopease_cart");
+</script>
+
+{% endblock %}

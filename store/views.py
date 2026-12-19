@@ -1,0 +1,155 @@
+
+import json
+
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django import forms
+from django.db import transaction
+
+from .models import Product, Category, Order, OrderItem
+
+
+class RegisterForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password1', 'password2']
+
+
+def home(request):
+    products = Product.objects.filter(
+        available=True
+    ).order_by('-created_at')
+
+    categories = Category.objects.all()
+
+    context = {
+        'products': products,
+        'categories': categories
+    }
+
+    return render(request, 'store/home.html', context)
+
+
+def product_detail(request, slug):
+    product = get_object_or_404(
+        Product,
+        slug=slug,
+        available=True
+    )
+
+    return render(
+        request,
+        'store/product_detail.html',
+        {'product': product}
+    )
+
+
+def cart(request):
+    return render(request, 'store/cart.html')
+
+
+def register(request):
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('home')
+    else:
+        form = RegisterForm()
+
+    return render(
+        request,
+        'registration/register.html',
+        {'form': form}
+    )
+
+
+@login_required
+def checkout(request):
+    error = None
+
+    if request.method == 'POST':
+        try:
+            cart_data = json.loads(request.POST.get('cart_data', '[]'))
+
+            if not isinstance(cart_data, list) or not cart_data:
+                raise ValueError("Your shopping cart is empty.")
+
+            with transaction.atomic():
+                order_items = []
+                total = 0
+
+                for item in cart_data:
+                    product = Product.objects.select_for_update().get(
+                        id=int(item['id']),
+                        available=True
+                    )
+
+                    quantity = int(item['quantity'])
+
+                    if quantity < 1 or quantity > product.stock:
+                        raise ValueError(
+                            f"Insufficient stock for {product.name}."
+                        )
+
+                    total += product.price * quantity
+                    order_items.append((product, quantity))
+
+                order = Order.objects.create(
+                    customer=request.user,
+                    full_name=request.POST['full_name'],
+                    email=request.POST['email'],
+                    phone=request.POST['phone'],
+                    address=request.POST['address'],
+                    total_amount=total
+                )
+
+                for product, quantity in order_items:
+                    OrderItem.objects.create(
+                        order=order,
+                        product=product,
+                        quantity=quantity,
+                        price=product.price
+                    )
+
+                    product.stock -= quantity
+
+                    if product.stock == 0:
+                        product.available = False
+
+                    product.save()
+
+            return redirect('order_success', order_id=order.id)
+
+        except (ValueError, KeyError, TypeError, Product.DoesNotExist):
+            error = "Your order could not be processed. Please check your cart and available stock."
+        except Exception:
+            error = "Something went wrong while placing your order. Please try again."
+
+    return render(
+        request,
+        'store/checkout.html',
+        {'error': error}
+    )
+
+
+@login_required
+def order_success(request, order_id):
+    order = get_object_or_404(
+        Order,
+        id=order_id,
+        customer=request.user
+    )
+
+    return render(
+        request,
+        'store/order_success.html',
+        {'order': order}
+    )

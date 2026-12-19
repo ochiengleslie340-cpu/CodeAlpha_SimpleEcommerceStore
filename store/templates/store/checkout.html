@@ -1,0 +1,47 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout | ShopEase{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+
+        <div class="auth-container">
+            <h2>Complete Your Order</h2>
+            <p>Enter your delivery information below.</p>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" id="checkout-form">
+                {% csrf_token %}
+
+                <label>Full Name</label>
+                <input type="text" name="full_name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" name="phone" required>
+
+                <label>Delivery Address</label>
+                <textarea name="address" rows="4" required></textarea>
+
+                <input type="hidden" name="cart_data" id="cart-data">
+
+                <h3>Your Order Total: KSh
+                    <span id="checkout-total">0.00</span>
+                </h3>
+
+                <button type="submit" class="add-cart-btn">
+                    Place Order
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

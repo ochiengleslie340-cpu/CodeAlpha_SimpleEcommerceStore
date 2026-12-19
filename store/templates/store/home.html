@@ -1,0 +1,131 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}ShopEase | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <span class="hero-label">WELCOME TO SHOPEASE</span>
+
+            <h1>Discover Products<br>You'll Love.</h1>
+
+            <p>
+                Shop your favourite products at amazing prices.
+                Enjoy a simple, convenient and secure shopping experience.
+            </p>
+
+            <a href="#products" class="primary-btn">
+                Explore Products →
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900"
+                alt="Online shopping experience">
+        </div>
+
+    </div>
+</section>
+
+<section class="categories-section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-label">EXPLORE OUR STORE</span>
+                <h2>Shop by Category</h2>
+            </div>
+        </div>
+
+        <div class="category-list">
+
+            {% for category in categories %}
+                <div class="category-card">
+                    <span>✦</span>
+                    <h3>{{ category.name }}</h3>
+                </div>
+            {% empty %}
+                <p>Our product categories will appear here soon.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<section class="products-section" id="products">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-label">OUR COLLECTION</span>
+                <h2>Featured Products</h2>
+                <p>Explore our latest products and find something you love.</p>
+            </div>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <article class="product-card">
+
+                    <div class="product-image">
+                        {% if product.image_url %}
+                            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <div class="image-placeholder">ShopEase</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            {{ product.category|default:"General" }}
+                        </span>
+
+                        <h3>
+    <a href="{% url 'product_detail' product.slug %}" class="product-title-link">
+        {{ product.name }}
+    </a>
+</h3>
+
+                        <p class="product-description">
+                            {{ product.description|truncatewords:12 }}
+                        </p>
+
+                        <div class="product-bottom">
+
+                            <span class="price">
+                                KSh {{ product.price|floatformat:2 }}
+                            </span>
+
+                            <button
+                                class="add-cart-btn"
+                                onclick="addToCart({{ product.id }}, '{{ product.name|escapejs }}', {{ product.price }})">
+                                Add to Cart +
+                            </button>
+
+                        </div>
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-products">
+                    <h3>No products available yet</h3>
+                    <p>Products added through the administration panel will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

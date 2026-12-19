@@ -1,0 +1,21 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Shopping Cart | ShopEase{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+        <h2 class="section-title">Your Shopping Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-summary">
+            <h3>Total: KSh <span id="cart-total">0.00</span></h3>
+            <button class="add-cart-btn" onclick="checkout()">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}
