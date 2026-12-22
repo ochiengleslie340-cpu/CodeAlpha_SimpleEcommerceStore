@@ -24,6 +24,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     ".vercel.app",
     ".onrender,com",
+    "shopease-u4vw.onrender.com",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
