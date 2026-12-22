@@ -344,10 +344,10 @@ body {
 
 /* RESPONSIVE DESIGN */
 
-@media (max-width: 800px) {
+ (max-width: 800px) {
 
     .navigation {
-        display: none;
+        display: non@mediae;
     }
 
     .hero-content {
@@ -381,9 +381,13 @@ body {
         gap: 9px;
     }
 
-    .welcome-user {
-        display: none;
-    }
+   .welcome-user {
+    display: inline-block;
+    color: #087a65;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
 
     .product-grid {
         grid-template-columns: 1fr;
