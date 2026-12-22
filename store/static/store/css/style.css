@@ -394,8 +394,12 @@ body {
     }
 
     .hero-image img {
-        height: 230px;
-    }
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    display: block;
+}
 
     .footer-content {
         flex-direction: column;
