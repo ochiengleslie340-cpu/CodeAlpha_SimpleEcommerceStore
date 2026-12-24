@@ -1,10 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends 'store/base.html' %}
+
+{% block title %}About Us | ShopEase{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <h1>About ShopEase</h1>
+        <p class="about-intro">
+            Welcome to ShopEase, your everyday online shopping destination.
+        </p>
+
+        <div class="about-content">
+            <h2>Who We Are</h2>
+            <p>
+                ShopEase is a simple and convenient e-commerce platform
+                designed to make online shopping easier. Customers can
+                explore products, browse categories, create accounts,
+                add items to their shopping carts and place orders online.
+            </p>
+
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is to provide a user-friendly shopping
+                experience where customers can discover products and
+                conveniently place orders from anywhere.
+            </p>
+
+            <h2>What ShopEase Offers</h2>
+            <ul>
+                <li>Easy product browsing and search.</li>
+                <li>Different product categories.</li>
+                <li>Customer registration and login.</li>
+                <li>Shopping cart management.</li>
+                <li>Online order placement.</li>
+                <li>Order management through the store administration system.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,10 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+
+{% extends 'store/base.html' %}
+
+{% block title %}Contact Us | ShopEase{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="container">
+        <h1>Contact Us</h1>
+
+        <p class="contact-intro">
+            Have a question about ShopEase or need assistance with an order?
+            We would be happy to hear from you.
+        </p>
+
+        <div class="contact-content">
+            <div>
+                <h2>Customer Support</h2>
+                <p>
+                    For questions about products, registration, shopping carts
+                    or orders, please contact the ShopEase store administrator.
+                </p>
+            </div>
+
+            <div>
+                <h2>Our Platform</h2>
+                <p>Website: ShopEase Online Store</p>
+                <p>Location: Online shopping platform</p>
+                <p>Support: Customer assistance and order enquiries</p>
+            </div>
+
+            <div>
+                <h2>We Value Your Feedback</h2>
+                <p>
+                    Your feedback helps us improve the ShopEase shopping
+                    experience and make the platform more convenient.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

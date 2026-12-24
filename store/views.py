@@ -35,6 +35,14 @@ def home(request):
     return render(request, 'store/home.html', context)
 
 
+def about(request):
+    return render(request, 'store/about.html')
+
+
+def contact(request):
+    return render(request, 'store/contact.html')
+
+
 def product_detail(request, slug):
     product = get_object_or_404(
         Product,
