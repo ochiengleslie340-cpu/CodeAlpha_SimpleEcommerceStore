@@ -8,6 +8,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django import forms
 from django.db import transaction
+from django.db.models import Q
 
 from .models import Product, Category, Order, OrderItem
 
@@ -27,9 +28,30 @@ def home(request):
 
     categories = Category.objects.all()
 
+    # Product search
+    search_query = request.GET.get('q', '').strip()
+
+    if search_query:
+        products = products.filter(
+            Q(name__icontains=search_query) |
+            Q(description__icontains=search_query)
+        )
+
+    # Category filtering
+    selected_category = request.GET.get('category', '').strip()
+
+    if selected_category.isdigit():
+        products = products.filter(
+            category_id=int(selected_category)
+        )
+    else:
+        selected_category = ''
+
     context = {
         'products': products,
-        'categories': categories
+        'categories': categories,
+        'search_query': search_query,
+        'selected_category': selected_category,
     }
 
     return render(request, 'store/home.html', context)

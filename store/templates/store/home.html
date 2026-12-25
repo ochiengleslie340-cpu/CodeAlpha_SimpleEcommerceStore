@@ -68,6 +68,48 @@
             </div>
         </div>
 
+        <!-- PRODUCT SEARCH AND CATEGORY FILTER -->
+        <form method="GET" action="{% url 'home' %}" class="product-filter-form">
+
+            <input
+                type="search"
+                name="q"
+                placeholder="Search for products..."
+                value="{{ search_query }}"
+                class="product-search-input">
+
+            <select name="category" class="product-category-select">
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+                    <option
+                        value="{{ category.id }}"
+                        {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="add-cart-btn">
+                Search
+            </button>
+
+            <a href="{% url 'home' %}" class="clear-filter-btn">
+                Clear
+            </a>
+
+        </form>
+
+        {% if search_query or selected_category %}
+            <p class="search-results-message">
+                Showing filtered results.
+                {% if search_query %}
+                    Search: "{{ search_query }}"
+                {% endif %}
+            </p>
+        {% endif %}
+
         <div class="product-grid">
 
             {% for product in products %}
@@ -124,8 +166,9 @@
             {% empty %}
 
                 <div class="empty-products">
-                    <h3>No products available yet</h3>
-                    <p>Products added through the administration panel will appear here.</p>
+                    <h3>No matching products found</h3>
+                    <p>Try another search term or select a different category.</p>
+                    <a href="{% url 'home' %}" class="primary-btn">View All Products</a>
                 </div>
 
             {% endfor %}
