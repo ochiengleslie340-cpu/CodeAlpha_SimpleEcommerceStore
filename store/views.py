@@ -28,7 +28,6 @@ def home(request):
 
     categories = Category.objects.all()
 
-    # Product search
     search_query = request.GET.get('q', '').strip()
 
     if search_query:
@@ -37,7 +36,6 @@ def home(request):
             Q(description__icontains=search_query)
         )
 
-    # Category filtering
     selected_category = request.GET.get('category', '').strip()
 
     if selected_category.isdigit():
@@ -98,6 +96,21 @@ def register(request):
         request,
         'registration/register.html',
         {'form': form}
+    )
+
+
+@login_required
+def my_orders(request):
+    orders = Order.objects.filter(
+        customer=request.user
+    ).prefetch_related(
+        'items__product'
+    ).order_by('-created_at')
+
+    return render(
+        request,
+        'store/my_orders.html',
+        {'orders': orders}
     )
 
 

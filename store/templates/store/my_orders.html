@@ -1,0 +1,75 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}My Orders | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="products-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="small-label">YOUR SHOPPING HISTORY</span>
+                <h2>My Orders</h2>
+                <p>View your purchases and check their current status.</p>
+            </div>
+        </div>
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-header">
+                    <div>
+                        <h3>Order #{{ order.id }}</h3>
+                        <p>{{ order.created_at|date:"d M Y, H:i" }}</p>
+                    </div>
+
+                    <span class="order-status status-{{ order.status|lower }}">
+                        {{ order.status }}
+                    </span>
+                </div>
+
+                <div class="order-items">
+                    {% for item in order.items.all %}
+                        <div class="order-item">
+                            <span>
+                                {% if item.product %}
+                                    {{ item.product.name }}
+                                {% else %}
+                                    Product no longer available
+                                {% endif %}
+                                × {{ item.quantity }}
+                            </span>
+
+                            <strong>
+                                KSh {{ item.price|floatformat:2 }}
+                            </strong>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="order-footer">
+                    <span>Total Amount</span>
+                    <strong>KSh {{ order.total_amount|floatformat:2 }}</strong>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-products">
+                <h3>You haven't placed any orders yet.</h3>
+                <p>Your purchases will appear here after checkout.</p>
+                <a href="{% url 'home' %}" class="primary-btn">
+                    Start Shopping →
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

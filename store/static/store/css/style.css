@@ -1041,5 +1041,126 @@ body {
 
     .footer {
         padding-top: 35px;
+
+/* =====================================
+   MY ORDERS PAGE
+===================================== */
+
+.order-card {
+    background: #ffffff;
+    border: 1px solid #e5ece8;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.order-header h3 {
+    color: #172c42;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.order-header p {
+    color: #78858e;
+    font-size: 13px;
+}
+
+.order-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #fff4dc;
+    color: #a66b00;
+}
+
+.status-processing {
+    background: #e7f1ff;
+    color: #1763ad;
+}
+
+.status-completed {
+    background: #e4f6eb;
+    color: #168044;
+}
+
+.status-cancelled {
+    background: #ffe8e8;
+    color: #c62828;
+}
+
+.order-items {
+    padding: 15px 0;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 9px 0;
+    color: #52616c;
+    font-size: 14px;
+}
+
+.order-item strong {
+    color: #172c42;
+    white-space: nowrap;
+}
+
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #edf0ee;
+    color: #172c42;
+}
+
+.order-footer strong {
+    color: #087a65;
+    font-size: 19px;
+}
+
+/* MY ORDERS MOBILE RESPONSIVENESS */
+
+@media (max-width: 550px) {
+    .order-card {
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .order-header {
+        align-items: flex-start;
+    }
+
+    .order-header h3 {
+        font-size: 16px;
+    }
+
+    .order-status {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+    .order-item {
+        font-size: 13px;
+    }
+
+    .order-footer strong {
+        font-size: 17px;
+    }
+}
+
     }
 }

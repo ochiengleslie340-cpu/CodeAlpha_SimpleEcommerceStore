@@ -21,19 +21,23 @@
         </a>
 
         <nav class="navigation">
-    <a href="{% url 'home' %}">Home</a>
-    <a href="{% url 'home' %}#products">Products</a>
-    <a href="{% url 'home' %}#categories">Categories</a>
-    <a href="{% url 'about' %}">About Us</a>
-    <a href="{% url 'contact' %}">Contact Us</a>
-</nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'home' %}#products">Products</a>
+            <a href="{% url 'home' %}#categories">Categories</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+        </nav>
 
         <div class="nav-actions">
-            <a href="/cart/" class="cart-link">
+            <a href="{% url 'cart' %}" class="cart-link">
                 Cart <span class="cart-count" id="cart-count">0</span>
             </a>
 
             {% if user.is_authenticated %}
+                <a href="{% url 'my_orders' %}" class="login-btn">
+                    My Orders
+                </a>
+
                 <span class="welcome-user">
                     Hi {{ user.username }}!
                 </span>
@@ -56,7 +60,6 @@
     {% endblock %}
 </main>
 
-
 <footer class="footer">
     <div class="container footer-content">
 
@@ -78,6 +81,10 @@
             <p><a href="{% url 'home' %}#products">Browse Products</a></p>
             <p><a href="{% url 'home' %}#categories">Product Categories</a></p>
             <p><a href="{% url 'cart' %}">Shopping Cart</a></p>
+
+            {% if user.is_authenticated %}
+                <p><a href="{% url 'my_orders' %}">My Orders</a></p>
+            {% endif %}
         </div>
 
         <div>
@@ -94,7 +101,6 @@
         <p>Simple, convenient and reliable online shopping.</p>
     </div>
 </footer>
-
 
 </body>
 </html>
