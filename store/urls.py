@@ -12,4 +12,5 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
     path('my-orders/', views.my_orders, name='my_orders'),
     path('order-success/<int:order_id>/', views.order_success, name='order_success'),
+    path('sales-dashboard/', views.sales_dashboard, name='sales_dashboard'),
 ]

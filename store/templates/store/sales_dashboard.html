@@ -1,0 +1,132 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}ShopEase | Sales Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container sales-dashboard">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Sales Dashboard</h1>
+            <p>Monitor your ShopEase store performance and orders.</p>
+        </div>
+        <a href="{% url 'admin:index' %}" class="dashboard-back-btn">
+            Admin Panel
+        </a>
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat">
+            <span>Total Orders</span>
+            <h2>{{ total_orders }}</h2>
+        </div>
+
+        <div class="dashboard-stat revenue-stat">
+            <span>Completed Sales Revenue</span>
+            <h2>KSh {{ total_revenue|floatformat:2 }}</h2>
+        </div>
+
+        <div class="dashboard-stat">
+            <span>Pending Orders</span>
+            <h2>{{ pending_orders }}</h2>
+        </div>
+
+        <div class="dashboard-stat">
+            <span>Processing Orders</span>
+            <h2>{{ processing_orders }}</h2>
+        </div>
+
+        <div class="dashboard-stat">
+            <span>Completed Orders</span>
+            <h2>{{ completed_orders }}</h2>
+        </div>
+
+        <div class="dashboard-stat">
+            <span>Cancelled Orders</span>
+            <h2>{{ cancelled_orders }}</h2>
+        </div>
+
+    </div>
+
+    <section class="dashboard-section">
+        <h2>Low Stock Alerts</h2>
+        <p>Products with 5 or fewer items remaining.</p>
+
+        {% if low_stock_products %}
+            <div class="dashboard-table-wrapper">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Available Stock</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in low_stock_products %}
+                            <tr>
+                                <td>{{ product.name }}</td>
+                                <td>
+                                    <span class="stock-warning">
+                                        {{ product.stock }} left
+                                    </span>
+                                </td>
+                                <td>KSh {{ product.price|floatformat:2 }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="dashboard-empty">
+                All products have sufficient stock.
+            </p>
+        {% endif %}
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Recent Customer Orders</h2>
+
+        {% if recent_orders %}
+            <div class="dashboard-table-wrapper">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in recent_orders %}
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>{{ order.full_name }}</td>
+                                <td>KSh {{ order.total_amount|floatformat:2 }}</td>
+                                <td>
+                                    <span class="dashboard-order-status">
+                                        {{ order.status }}
+                                    </span>
+                                </td>
+                                <td>{{ order.created_at|date:"d M Y" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="dashboard-empty">
+                No customer orders have been placed yet.
+            </p>
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}

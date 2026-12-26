@@ -8,9 +8,26 @@
 
     <title>{% block title %}ShopEase | Online Shopping{% endblock %}</title>
 
+    <meta name="description" content="ShopEase - Your everyday online shopping destination. Shop conveniently from your phone or computer.">
+
+    <!-- ShopEase PWA Settings -->
+    <meta name="theme-color" content="#087a50">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ShopEase">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{% static 'store/manifest.json' %}">
+
+    <!-- App Icon -->
+    <link rel="apple-touch-icon" href="{% static 'store/images/shopease-icon-192.png' %}">
+
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
     <script src="{% static 'store/js/script.js' %}" defer></script>
 </head>
+
 <body>
 
 <header class="header">
@@ -29,11 +46,13 @@
         </nav>
 
         <div class="nav-actions">
+
             <a href="{% url 'cart' %}" class="cart-link">
                 Cart <span class="cart-count" id="cart-count">0</span>
             </a>
 
             {% if user.is_authenticated %}
+
                 <a href="{% url 'my_orders' %}" class="login-btn">
                     My Orders
                 </a>
@@ -46,12 +65,15 @@
                     {% csrf_token %}
                     <button type="submit" class="login-btn">Logout</button>
                 </form>
+
             {% else %}
+
                 <a href="/accounts/login/" class="login-btn">Login</a>
                 <a href="{% url 'register' %}" class="login-btn">Register</a>
-            {% endif %}
-        </div>
 
+            {% endif %}
+
+        </div>
     </div>
 </header>
 
@@ -61,6 +83,7 @@
 </main>
 
 <footer class="footer">
+
     <div class="container footer-content">
 
         <div>
@@ -100,7 +123,80 @@
         <p>&copy; {% now "Y" %} ShopEase. All rights reserved.</p>
         <p>Simple, convenient and reliable online shopping.</p>
     </div>
+
 </footer>
+
+<!-- ShopEase App Installation Button -->
+<div id="install-container" style="display: none; text-align: center; padding: 20px;">
+    <button id="install-button" class="login-btn" type="button">
+        Install ShopEase App
+    </button>
+</div>
+
+<!-- PWA Installation Script -->
+<script>
+(function () {
+    let deferredPrompt = null;
+
+    const installContainer = document.getElementById("install-container");
+    const installButton = document.getElementById("install-button");
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+
+        deferredPrompt = event;
+
+        installContainer.style.display = "block";
+    });
+
+    installButton.addEventListener("click", async function () {
+        if (!deferredPrompt) {
+            return;
+        }
+
+        deferredPrompt.prompt();
+
+        const result = await deferredPrompt.userChoice;
+
+        deferredPrompt = null;
+        installContainer.style.display = "none";
+
+        console.log("ShopEase installation choice:", result.outcome);
+    });
+
+    window.addEventListener("appinstalled", function () {
+        installContainer.style.display = "none";
+        deferredPrompt = null;
+
+        console.log("ShopEase installed successfully.");
+    });
+})();
+</script>
+
+<!-- Service Worker Registration -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+
+        navigator.serviceWorker.register("{% url 'service_worker' %}")
+
+            .then(function (registration) {
+                console.log(
+                    "ShopEase service worker registered successfully:",
+                    registration.scope
+                );
+            })
+
+            .catch(function (error) {
+                console.error(
+                    "ShopEase service worker registration failed:",
+                    error
+                );
+            });
+
+    });
+}
+</script>
 
 </body>
 </html>

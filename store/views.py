@@ -5,10 +5,10 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django import forms
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q, Sum
 
 from .models import Product, Category, Order, OrderItem
 
@@ -195,4 +195,51 @@ def order_success(request, order_id):
         request,
         'store/order_success.html',
         {'order': order}
+    )
+
+
+def staff_required(user):
+    return user.is_authenticated and user.is_active and user.is_staff
+
+
+@user_passes_test(staff_required)
+def sales_dashboard(request):
+    orders = Order.objects.all()
+
+    total_orders = orders.count()
+
+    total_revenue = orders.filter(
+        status='Completed'
+    ).aggregate(
+        total=Sum('total_amount')
+    )['total'] or 0
+
+    pending_orders = orders.filter(status='Pending').count()
+    processing_orders = orders.filter(status='Processing').count()
+    completed_orders = orders.filter(status='Completed').count()
+    cancelled_orders = orders.filter(status='Cancelled').count()
+
+    low_stock_products = Product.objects.filter(
+        stock__lte=5
+    ).order_by('stock', 'name')
+
+    recent_orders = orders.select_related(
+        'customer'
+    ).order_by('-created_at')[:10]
+
+    context = {
+        'total_orders': total_orders,
+        'total_revenue': total_revenue,
+        'pending_orders': pending_orders,
+        'processing_orders': processing_orders,
+        'completed_orders': completed_orders,
+        'cancelled_orders': cancelled_orders,
+        'low_stock_products': low_stock_products,
+        'recent_orders': recent_orders,
+    }
+
+    return render(
+        request,
+        'store/sales_dashboard.html',
+        context
     )
